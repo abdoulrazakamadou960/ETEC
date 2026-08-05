@@ -1,0 +1,22 @@
+{
+  "short_name": "Gestion Scolaire",
+  "name": "Connexion - Gestion Scolaire",
+  "description": "Portail de gestion scolaire PWA - Suivi académique, financier et administratif.",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FFFFFF",
+  "theme_color": "#337AB7",
+  "display": "standalone",
+  "orientation": "portrait"
+}

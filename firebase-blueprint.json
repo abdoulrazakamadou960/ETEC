@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and assigned annexe",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "nom": { "type": "string" },
+        "role": { "type": "string" },
+        "annexeId": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "Annexe": {
+      "title": "Annexe",
+      "description": "School branch/annexe",
+      "type": "object",
+      "properties": {
+        "nom": { "type": "string" },
+        "ville": { "type": "string" }
+      },
+      "required": ["nom"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "School class level",
+      "type": "object",
+      "properties": {
+        "nom": { "type": "string" },
+        "niveau": { "type": "string" },
+        "prix": { "type": "number" },
+        "annexeId": { "type": "string" },
+        "anneeScolaire": { "type": "string" }
+      },
+      "required": ["nom", "annexeId"]
+    },
+    "Eleve": {
+      "title": "Eleve",
+      "description": "Student record",
+      "type": "object",
+      "properties": {
+        "matricule": { "type": "string" },
+        "nom": { "type": "string" },
+        "prenom": { "type": "string" },
+        "genre": { "type": "string" },
+        "dateNaissance": { "type": "string" },
+        "telephoneTuteur": { "type": "string" },
+        "annexeId": { "type": "string" },
+        "classeId": { "type": "string" },
+        "nomClasse": { "type": "string" },
+        "fraisScolarite": { "type": "number" },
+        "statut": { "type": "string" }
+      },
+      "required": ["matricule", "nom", "prenom", "annexeId"]
+    },
+    "Enseignant": {
+      "title": "Enseignant",
+      "description": "Teacher record",
+      "type": "object",
+      "properties": {
+        "identifiant": { "type": "string" },
+        "matiere": { "type": "string" },
+        "nomPrenom": { "type": "string" },
+        "specialite": { "type": "string" },
+        "statut": { "type": "string" },
+        "telephone": { "type": "string" },
+        "email": { "type": "string" },
+        "tauxHoraire": { "type": "string" },
+        "annexeId": { "type": "string" }
+      },
+      "required": ["identifiant", "nomPrenom", "annexeId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User documents"
+    },
+    "/annexes/{annexeId}": {
+      "schema": "Annexe",
+      "description": "Annexe documents"
+    },
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Class documents"
+    },
+    "/eleves/{eleveId}": {
+      "schema": "Eleve",
+      "description": "Student documents"
+    },
+    "/enseignants/{enseignantId}": {
+      "schema": "Enseignant",
+      "description": "Teacher documents"
+    }
+  }
+}

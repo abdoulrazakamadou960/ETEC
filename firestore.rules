@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper 1: Utilisateur connecté
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper 2: Vérifier si le document profil utilisateur existe
+    function hasUserDoc() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Helper 3: Récupérer les données utilisateur
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Helper 4: Vérifier si l'utilisateur est un directeur
+    function isDirection() {
+      return isSignedIn() && (
+        !hasUserDoc() ||
+        getUserData().role == 'DG' ||
+        getUserData().role == 'Directeur Général (DG)' ||
+        getUserData().role == 'Directeur Annexe' ||
+        getUserData().role == "Directeur d'Annexe"
+      );
+    }
+
+    // 1. Collection CLASSES (OBLIGATOIRE pour créer/gérer des classes)
+    match /classes/{classId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 2. Collection ANNEXES
+    match /annexes/{annexeId} {
+      allow read: if isSignedIn();
+      allow write: if isDirection();
+    }
+
+    // 3. Collection USERS
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 4. Collection ELEVES
+    match /eleves/{eleveId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 4b. Collection ENSEIGNANTS
+    match /enseignants/{enseignantId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 5. Collection CAISSE_OPERATIONS
+    match /caisse_operations/{opId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 6. Collection PAIEMENTS
+    match /paiements/{paiementId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // 7. Collection EVALUATIONS et NOTES
+    match /evaluations/{evalId} {
+      allow read, write: if isSignedIn();
+    }
+    match /notes/{noteId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Fallback de secours pour toute sous-collection ou document
+    match /{document=**} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
